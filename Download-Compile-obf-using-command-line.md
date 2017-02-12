@@ -1,4 +1,4 @@
-# 1. Download llvm code from github.
+# 1. Download LLVM code from GitHub.
 
 ~~~bash
 git clone https://github.com/yeqingyan/LLVM-obf.git
@@ -27,8 +27,9 @@ For Unix/Linux, run the following command:
 sudo ./install_obf_unix.sh
 ~~~
 
+You should be able to run `man obf` too see the manpage.
 #3. Obfuscation
-The following command, shows how to do obfuscation on a sample file.
+The following command shows how to do obfuscation on a sample file.
 ~~~bash
 obf -S --strategy=PC --ndi-ratio=1 -o ndi-test/obf.ll ndi-test/HelloWorld.ll 
 cp ndi-interpreter-patch.h include/llvm/
