@@ -144,3 +144,27 @@ After copied the ndi-interpreter-patch.h, recompile the lli tool. Then run lli w
 ~~~bash
 lli -force-interpreter ./ndi-test/obf.ll
 ~~~
+
+# How to generate ll/bc files from source code
+The inputs of the obfuscator should be either LLVM IR(.ll) or bitcode (.bc) format, it require us to do some modification to our normal compile process. For example, consider we compile a c++ project.
+
+~~~
+Project/
+|  test.cpp
+|  main.cpp
+~~~
+
+To compile this project, we need to generate object files first then link them into binary.
+
+~~~bash
+clang++ -o test.o -c test.cpp 
+clang++ -o main.o -c main.cpp
+clang++ -o test test.o main.o
+~~~ 
+
+In order to generate LLVM IR or bitcode format instead of binary/object formats. We need to let clang++ generate LLVM IR/bitcode files instead of object files. The following command doing this, remove the -S option if you want the bitcode format. After that you can use obf tool to do the obfuscation, the obf tool will link these files and output a single file.
+
+~~~bash
+clang++ -S -emit-llvm -o test.ll -c test.cpp
+clang++ -S -emit-llvm -o main.ll -c main.cpp
+~~~ 
