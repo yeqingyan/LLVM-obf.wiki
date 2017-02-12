@@ -16,11 +16,15 @@ cmake --build tools/obf/ -- -j4
 cd ..
 ~~~
 
-Then install the obf tool and man page,
+Then install the obf tool and man page, 
 ~~~
 ./install_obf.sh 
 ~~~
-
+or add `sudo` under Linux.
+~~~
+sudo ./install_obf.sh 
+~~~
+ 
 You should be able to run `man obf` too see the manpage.
 #3. Obfuscation
 The following command shows how to do obfuscation on a sample file.
