@@ -3,10 +3,10 @@
 [Guide to compile/run obf using command line.](https://github.com/yeqingyan/LLVM-obf/wiki/Download-Compile-obf-using-command-line)
 
 
-# Introduction
-This tool obfuscate LLVM instructions into Non-Deterministic Instructions(NDI).
+# 1. Introduction
+This tool obfuscates LLVM instructions into Non-Deterministic Instructions(NDI).
 
-Most LLVM instrucions have signature composed by their return type and operands type. We call these instructions potential NDI instructions, meaning these instructions can be obfuscated by our tool. For example, LLVM instruction:
+Most LLVM instructions have signature composed by their return type and operands type. We call these instructions potential NDI instructions, meaning these instructions can be obfuscated by our tool. For example, LLVM instruction:
 
 ~~~
 add i32 %a, %b 
@@ -17,13 +17,13 @@ has the following signature.
 i32(i32, i32)
 ~~~
 
-Generally a LLVM instruction can be represent by their signature as:
+Generally, a LLVM instruction can be represented by their signature as:
 
 ~~~
 ReturnType(Operand1Type, Operand2Type)
 ~~~
 
-Our tool can create a new kind of instruction to represent the instructions have the same signature. This new kind of instruction can only be interpreted at the run-time. We call it non-deterministic instruction(ndi). For example, consider the following LLVM IR instructions:
+Our tool can create a new kind of instruction to represent the instructions have the same signature. This new kind of instruction can only be interpreted at the run-time. We call it non-deterministic instruction(NDI). For example, consider the following LLVM IR instructions:
 
 ~~~
   %1 = add i32 %c, 1
@@ -43,8 +43,8 @@ After obfuscation, our tool will obfuscate the instructions above into following
 ~~~
 The interpreter needs context information to interpret these ndi instructions at run-time.
 
-# NDI Types
-The NDI instruction can obfuscate both unary/binary instructions. There are four type of NDI instructions, which are used under different condition/strategies.
+# 2. NDI Types
+The NDI instruction can obfuscate both unary/binary instructions. There are four types of NDI instruction, which are used under different condition/strategies.
 
 1. Unary NDI using program counter 
 ~~~
@@ -63,12 +63,12 @@ ndi 3, ReturnType, Operand0Type, Operand0, MarkerType, MarkerValue
 ndi 4, ReturnType, Operand0Type, Operand0, Operand1Type, Operand1, MarkerType, MarkerValue
 ~~~
 
-# Obfuscation Strategies
-Our tool support 3 different strategies to interpret NDI instructions.
+# 3. Obfuscation Strategies
+Our tool supports 3 different strategies to interpret NDI instructions.
 
-## 1. Program Counter
+## 3.1 Program Counter
 
-Each instruction belong to a basic block, the program counter is the instruction's index in the basic block's instruction list. Interpreter can use the ndi instruction's program counter to find out the original instruction.
+Each instruction belongs to a basic block, the program counter is the instruction's index in the basic block's instruction list. The interpreter can use the NDI instruction's program counter to find out the original instruction.
 
 The obfuscator will try to obfuscate all instructions by default. User can use "-ndi-ratio OBFUSCATE_PERCENTAGE" option to change the behaviour, for example, following command will try obfuscate 50% of potential NDI instruction into NDI instruction. The OBFUSCATE_PERCENTAGE must between 0 to 1.
 
@@ -76,7 +76,7 @@ The obfuscator will try to obfuscate all instructions by default. User can use "
 obf -S ./ndi-test/HelloWorld.ll -o ./ndi-test/obf.ll --strategy=PC --ndi-ratio=0.5
 ~~~
 
-## 2. Marker
+## 3.2 Marker
 
 Marker is another way to interpret the NDI instruction. We provide two marker functions work like assertion, if the obfuscation tool will try to obfuscate the first obfuscatable instruction after the function call to the marker function.
 
@@ -98,7 +98,7 @@ void assertEqual(int x, int v) {
 }
 ~~~
 
-These two marker functions work like assertion, make sure these function has "nothrow" attribute and all parameters are interges. Then call these marker function before the instruction you want to get obfuscated. For example,
+These two marker functions work like assertion, make sure this function has "nothrow" attribute and all parameters are interges. Then call these marker function before the instruction you want to get obfuscated. For example,
 
 ~~~cpp
 int foo(int a, float b) {
@@ -107,12 +107,12 @@ int foo(int a, float b) {
 }
 ~~~
 
-## 3. Hybrid
+## 3.3 Hybrid
 
-Hybrid strategy will use both program counter and marker strategies to obfuscate the instruction.
+The hybrid strategy will use both program counter and marker strategies to obfuscate the instruction.
 
-# How to use this Obfuscator
-## 1. Obfuscate the code
+# 4 How to use this Obfuscator
+## 4.1 Obfuscate the code
 First, following the guide in Wiki page to download/compile the obfuscator. 
 
 If you are using program counter strategy, just call the obfuscator directly, for example, the following command will obfuscate HelloWorld.ll to obf.ll, using program counter, and the tool will try to obfuscate 50% of all potential ndi insturctions.
@@ -127,7 +127,7 @@ You can also obfuscate multiple files in a directory, the following code will ob
 -S ./ndi-test/box2d-project -o ./ndi-test/obf.ll --strategy=PC --ndi-ratio=1
 ~~~
 
-By have "-S" option, the output will be LLVM IR format, without "-S" option the output will be bitcode format.
+By having "-S" option, the output will be LLVM IR format, without "-S" option the output will be the bitcode format.
 
 To use marker strategy, add marker function and function calls according to marker strategy, then call the following command to obfuscate to code. Please note, if user is using marker strategy, do not add the --ndi-ratio option.
 
@@ -135,9 +135,9 @@ To use marker strategy, add marker function and function calls according to mark
 -S ./ndi-test/HelloWorld.ll -o ./ndi-test/obf.ll --strategy=MARKER
 ~~~
 
-## 2. Patch the interpreter
-The obfucated file need to be interpreted by the lli tool in LLVM. 
-After obfuscation, a patch file called "ndi-interpreter-patch.h" will be created under the current folder. Copy this file to source folder ./include/llvm/, replace the default empty ndi-interpreter-patch.h. This patch file will guide lli to interpret the NDI instriction. 
+## 4.2 Patch the interpreter
+The obfuscated file needs to be interpreted by the lli tool in LLVM. 
+After obfuscation, a patch file called "ndi-interpreter-patch.h" will be created under the current folder. Copy this file to source folder ./include/llvm/, replace the default empty ndi-interpreter-patch.h. This patch file will guide lli to interpret the NDI instruction. 
 
 After copied the ndi-interpreter-patch.h, recompile the lli tool. Then run lli with "-force-interpretr" option to execute the obfucated file.
 
@@ -145,7 +145,7 @@ After copied the ndi-interpreter-patch.h, recompile the lli tool. Then run lli w
 lli -force-interpreter ./ndi-test/obf.ll
 ~~~
 
-# How to generate ll/bc files from source code
+# 5 How to generate ll/bc files from source code
 The inputs of the obfuscator should be either LLVM IR(.ll) or bitcode (.bc) format, it require us to do some modification to our normal compile process. For example, consider we compile a c++ project.
 
 ~~~
