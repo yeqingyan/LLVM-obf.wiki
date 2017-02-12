@@ -27,3 +27,10 @@ For Unix/Linux, run the following command:
 sudo ./install_obf_unix.sh
 ~~~
 
+#3. Obfuscation
+The following command, shows how to do obfuscation on a sample file.
+~~~bash
+obf -S --strategy=PC --ndi-ratio=1 -o ndi-test/obf.ll ndi-test/HelloWorld.ll 
+cp ndi-interpreter-patch.h include/llvm/
+cd cmake-build-debug/ && cmake --build tools/lli -- -j4
+~~~
