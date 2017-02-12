@@ -8,4 +8,10 @@ git checkout obf
 
 # 2. Compile
 
-Go to LLVM source code folder, run the following command.
+Go to LLVM source code folder, run the following command to build obf tool.
+~~~bash
+mkdir cmake-build-debug
+cd cmake-build-debug
+cmake ../
+cmake --build tools/obf/ -- -j4
+~~~
