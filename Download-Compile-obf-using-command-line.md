@@ -14,4 +14,16 @@ mkdir cmake-build-debug
 cd cmake-build-debug
 cmake ../
 cmake --build tools/obf/ -- -j4
+cd ..
 ~~~
+
+Then install the obf tool and man page, for OSX, run the following command:
+~~~
+./install_obf_osx.sh 
+~~~
+
+For Unix/Linux, run the following command:
+~~~
+sudo ./install_obf_unix.sh
+~~~
+
