@@ -36,7 +36,7 @@ cd cmake-build-debug/ && cmake --build tools/lli -- -j4
 cd ..
 ~~~
 
-#4. Run patched interpreter on obfuscated file
+#4. Run patched interpreter
 ~~~bash
 ./cmake-build-debug/bin/lli -force-interpreter ndi-test/obf.ll
 ~~~
