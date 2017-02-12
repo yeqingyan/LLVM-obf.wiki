@@ -1,4 +1,3 @@
-Welcome to the LLVM-obf wiki!
 # 1. Download llvm code from github.
 
 ~~~bash
