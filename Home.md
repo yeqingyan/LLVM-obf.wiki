@@ -115,7 +115,7 @@ The hybrid strategy will use both program counter and marker strategies to obfus
 ## 4.1 Obfuscate the code
 First, following the guide in Wiki page to download/compile the obfuscator. 
 
-If you are using program counter strategy, just call the obfuscator directly, for example, the following command will obfuscate HelloWorld.ll to obf.ll, using program counter, and the tool will try to obfuscate 50% of all potential ndi instructions.
+If you are using program counter strategy, just call the obfuscator directly, for example, the following command will obfuscate HelloWorld.ll to obf.ll by using program counter. Obf will try to obfuscate 50% of all potential NDI instructions.
 
 ~~~bash
 obf -S ./ndi-test/HelloWorld.ll -o ./ndi-test/obf.ll --strategy=PC --ndi-ratio=0.5
@@ -129,7 +129,7 @@ You can also obfuscate multiple files in a directory, the following code will ob
 
 By having "-S" option, the output will be LLVM IR format, without "-S" option the output will be the bitcode format.
 
-To use marker strategy, add marker function and function calls according to marker strategy, then call the following command to obfuscate to code. Please note, if user is using marker strategy, do not add the --ndi-ratio option.
+To use marker strategy, add marker function and function calls according to marker strategy, then call the following command to obfuscate to code. If user is choosing marker strategy, do not add the --ndi-ratio option.
 
 ~~~bash
 -S ./ndi-test/HelloWorld.ll -o ./ndi-test/obf.ll --strategy=MARKER
@@ -137,7 +137,7 @@ To use marker strategy, add marker function and function calls according to mark
 
 ## 4.2 Patch the interpreter
 The obfuscated file needs to be interpreted by the lli tool in LLVM. 
-After obfuscation, a patch file called "ndi-interpreter-patch.h" will be created under the current folder. Copy this file to source folder ./include/llvm/, replace the default empty ndi-interpreter-patch.h. This patch file will guide lli to interpret the NDI instruction. 
+After obfuscation, a patch file called "ndi-interpreter-patch.h" will be created under the current folder. Copy this file to source folder `./include/llvm/`, replace the default empty ndi-interpreter-patch.h. This patch file will guide lli to interpret the NDI instruction. 
 
 After copied the ndi-interpreter-patch.h, recompile the lli tool. Then run lli with "-force-interpreter" option to execute the obfuscated file.
 
@@ -146,7 +146,7 @@ lli -force-interpreter ./ndi-test/obf.ll
 ~~~
 
 # 5 How to generate ll/bc files from source code
-The inputs of the obfuscator should be either LLVM IR(.ll) or bitcode (.bc) format, it require us to do some modification to our normal compile process. For example, consider we compile a c++ project.
+The inputs of the obfuscator should be either LLVM IR(.ll) or bitcode (.bc) format, it require us to do some modification the normal compile process. For example, consider we compile a c++ project.
 
 ~~~
 Project/
