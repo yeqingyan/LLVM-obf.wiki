@@ -46,19 +46,19 @@ The interpreter needs context information to interpret these ndi instructions at
 # 2. NDI Types
 The NDI instruction can obfuscate both unary/binary instructions. There are four types of NDI instruction, which are used under different condition/strategies.
 
-1. Unary NDI using program counter 
+## 1. Unary NDI using program counter 
 ~~~
 ndi 1, ReturnType, Operand0Type, Operand0
 ~~~
-2. Binary NDI using program counter
+## 2. Binary NDI using program counter
 ~~~
 ndi 2, ReturnType, Operand0Type, Operand0, Operand1Type, Operand1
 ~~~
-3. Unary NDI using marker function
+## 3. Unary NDI using marker function
 ~~~
 ndi 3, ReturnType, Operand0Type, Operand0, MarkerType, MarkerValue
 ~~~
-4. Binary NDI using marker function
+## 4. Binary NDI using marker function
 ~~~
 ndi 4, ReturnType, Operand0Type, Operand0, Operand1Type, Operand1, MarkerType, MarkerValue
 ~~~
